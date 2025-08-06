@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp
+spec:
+  selector:
+    matchLabels:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+        - name: myapp
+          image: nginx:alpine
+          resources:
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
+            requests:
+              memory: "32Mi"
+              cpu: "50m"
+          ports:
+            - containerPort: 80
+# ใช้ de เป็นตัวอย่ เรียก spepet
+# selector:matchLabels:app: [myapp]  ต้องเท่ากับ template:metadata:labels:app [myapp]
+# kubectl apply -f k8s/hello-world-deployment.yml

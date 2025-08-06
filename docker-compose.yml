@@ -1,0 +1,11 @@
+volumes:
+  dev_data:
+services:
+  nodejs-22:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    restart: on-failure
+    command: ["sleep", "infinity"]
+    volumes:
+      - dev_data:/home/dev/source

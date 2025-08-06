@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: myservice
+spec:
+  selector:
+    app: myapp
+  ports:
+    - port: 9060
+      targetPort: 80
+# ใช้ se เป็นตัวอย่ เรียก spepet
+# selector:app [myapp] ต้องเป็นชื่อเดียวกับ hello-world-depl
+# kubectl apply -f k8s/hello-world-service.yml
+# kubectl port-forward service/myservice 9060:9060
+# metadata:name [myservice] จะเป็นที่ set ให้ minikube ไปเรียก service
